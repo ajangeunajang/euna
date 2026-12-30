@@ -7,14 +7,6 @@
   }
 }
 
-@font-face {
-  font-family: 'FavoritMonoStd';
-  src: url('/FavoritMonoStd-Book.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --background: #ffffff;
   --foreground: #3278EA;
@@ -23,8 +15,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: 'FavoritMonoStd', var(--font-geist-sans);
-  --font-mono: 'FavoritMonoStd', var(--font-geist-mono);
+  --font-sans: var(--font-plex-mono), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-plex-mono), Arial, Helvetica, sans-serif;
 }
 html{
   font-size: 12px;
@@ -32,7 +24,7 @@ html{
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: 'FavoritMonoStd', Arial, Helvetica, sans-serif;
+  font-family: var(--font-plex-mono), Arial, Helvetica, sans-serif;
 }
 /* 호버 점선: border는 1.7px 같은 소수 두께를 내림해서, 지름 1.7px 점을 직접 그림.
    배경색 덮개가 오른쪽으로 줄어들면서 점선이 왼쪽부터 드러남 */
