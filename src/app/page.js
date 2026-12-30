@@ -140,6 +140,8 @@ const exhibitions = [
   {
     year: '2020',
     titleHref: 'https://100films100posters.com/posters',
+    image: '/projects/the-end-of-the-universe.jpg',
+    ratio: 525 / 789,
     en: {
       title: 'Jeonju International Film Festival «100 Films 100 Posters»',
       description: '〈The End of the Universe〉',
