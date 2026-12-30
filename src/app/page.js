@@ -1,6 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
+import Magnet from './Magnet';
 import { useState, useEffect } from 'react';
 
 const LANGUAGES = [
@@ -299,39 +300,56 @@ export default function Home() {
           ))}
         </div>
 
-        <div className="mt-8">{currentTime}</div>
+        {/* 스크롤하면 화면 맨 위에 고정. 아래로 지나가는 글자는 흰 배경으로 가림 */}
+        <div className="sticky top-0 z-20 mt-4 -ml-[15vw] -mr-2 h-[calc(1lh+2rem)] bg-background py-4 pl-[15vw] xl:mx-0 xl:w-fit xl:pl-0">
+          {currentTime}
+        </div>
 
-        <ul className="mt-[40vh] flex gap-20">
-          <Link href="https://www.instagram.com/ajangeunajang/" target="_blank">
-            Instagram
-          </Link>
-          <Link href="https://cooperativeblue.kr" target="_blank">
-            Design
-          </Link>
-          <li className="flex flex-col items-start">
-            {LANGUAGES.map(({ code, label }) => (
-              <button
-                key={code}
-                type="button"
-                lang={code}
-                aria-pressed={lang === code}
-                onClick={() => changeLang(code)}
-                className="cursor-pointer whitespace-nowrap"
-              >
-                <span
-                  aria-hidden="true"
-                  className={`font-[system-ui] ${
-                    lang === code ? '' : 'invisible'
-                  }`}
+        {/* 처음 보이는 자리에 고정(top을 비워 두면 원래 자리에 머묾). 바깥 div는 빠진 높이를 채움.
+            메뉴가 푸터를 가릴 만큼 낮은 창에서는 고정하지 않고, 목록과 겹치는 폭에서는 흰 배경으로 가림 */}
+        <div className="mt-[calc(40vh-2rem)] h-[calc(2lh+2rem)]">
+          <ul className="pin:fixed inset-x-0 z-10 flex gap-20 bg-background py-4 pin:pl-[15vw] pr-2 xl:right-auto xl:bg-transparent">
+            <Link href="https://www.instagram.com/ajangeunajang/" target="_blank">
+              <Magnet>Instagram</Magnet>
+            </Link>
+            <Link href="https://cooperativeblue.kr" target="_blank">
+              <Magnet>Design</Magnet>
+            </Link>
+            <li className="flex flex-col items-start">
+              {LANGUAGES.map(({ code, label }, index) => (
+                <button
+                  key={code}
+                  type="button"
+                  lang={code}
+                  aria-pressed={lang === code}
+                  onClick={() => changeLang(code)}
+                  className="cursor-pointer whitespace-nowrap"
                 >
-                  ❯
-                </span>{' '}
-                {label}
-              </button>
-            ))}
-          </li>
-        </ul>
-        <div className="mt-[5vh] grid grid-cols-1">
+                  {/* 서로 붙어 있는 쪽으로는 조금만 움직여 글자가 겹치지 않게 함 */}
+                  <Magnet
+                    aria-hidden="true"
+                    className={`font-[system-ui] ${
+                      lang === code ? '' : 'invisible'
+                    }`}
+                    right={3}
+                    up={index === 0 ? 12 : 3}
+                    down={index === 0 ? 3 : 12}
+                  >
+                    ❯
+                  </Magnet>{' '}
+                  <Magnet
+                    left={3}
+                    up={index === 0 ? 12 : 3}
+                    down={index === 0 ? 3 : 12}
+                  >
+                    {label}
+                  </Magnet>
+                </button>
+              ))}
+            </li>
+          </ul>
+        </div>
+        <div className="mt-[calc(5vh-1rem)] grid grid-cols-1">
           {LANGUAGES.map(({ code }) => (
             <div
               key={code}
@@ -371,6 +389,32 @@ export default function Home() {
             </div>
           ))}
         </div>
+
+        <footer
+          lang="en"
+          className="mt-[10vh] -mr-2 pb-4 md:pb-8"
+        >
+          <p>
+            <span className="font-[system-ui]">©</span>{' '}
+            <span suppressHydrationWarning>
+              {currentTime.slice(0, 4) || new Date().getFullYear()}
+            </span>
+            . ajangeunajang. All rights reserved.
+          </p>
+          <p>
+            Inquiries <span className="font-[system-ui]">☞</span>{' '}
+            ajangeunajang@gmail.com
+          </p>
+          <p>
+            Design and Developed by{' '}
+            <a
+              href="https://www.ajangeunajang.com/"
+              className="border-b border-dotted pb-px"
+            >
+              Euna Jang
+            </a>
+          </p>
+        </footer>
       </main>
     </div>
   );

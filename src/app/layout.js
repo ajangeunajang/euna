@@ -3,6 +3,7 @@ import './globals.css';
 export const metadata = {
   title: 'Eunas Website!',
   description: 'buy Euna a coffee',
+  formatDetection: { telephone: false, email: false, address: false },
   openGraph: {
     title: 'Euna Jang',
     description: 'buy Euna a coffee',
