@@ -77,6 +77,12 @@ body {
     3.5px 2px;
   transition: background-size 500ms ease-out;
 }
+/* 모바일(touch와 같은 조건)에서는 탭한 뒤 점선이 남지 않게 뺌 */
+@media (max-width: 767.98px), (pointer: coarse) {
+  .dotted-hover {
+    background-image: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .dotted-hover,
   .group:hover .dotted-hover {
