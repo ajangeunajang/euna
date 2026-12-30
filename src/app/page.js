@@ -189,7 +189,7 @@ const works = [
     },
     ko: {
       title:
-        '한국예술종합학교 신문 디자인',
+        '한국예술종합학교 신문 에디토리얼 디자인',
     },
   },
 ];
@@ -270,52 +270,57 @@ export default function Home() {
   return (
     <div>
       <main className="ml-[15vw] mr-2 relative">
-        {/* 두 언어를 같은 자리에 겹쳐 두어, 전환해도 아래 위치가 움직이지 않게 함 */}
-        <div className="md:max-w-1/3 grid grid-cols-1">
-          {LANGUAGES.map(({ code }) => (
-            <div
-              key={code}
-              lang={code}
-              className={`[grid-area:1/1] ${
-                code === 'ko' ? 'max-w-[85%]' : ''
-              } ${lang === code ? '' : 'invisible'}`}
-            >
-              <figure className="inline-block group">
-                <span className="dotted-hover">
-                  {intro[code].name}
-                </span>
-                <Image
-                  src="/euna3.jpg"
-                  alt="profile"
-                  width={200}
-                  height={200}
-                  className="absolute top-0 left-0 z-[-1] scale-0 group-hover:scale-69 transition-transform duration-500 ease-out"
-                />
-              </figure>
-              {intro[code].text.map((part) =>
-                typeof part === 'string' ? (
-                  part
-                ) : (
-                  <ArrowLink key={part.href} href={part.href}>
-                    {part.label}
-                  </ArrowLink>
-                )
-              )}
-            </div>
-          ))}
-        </div>
+        {/* PC: 자기소개와 시간을 처음 자리에 함께 고정. 모바일과 낮은 창에서는 이 묶음이 없는 것처럼 동작(contents) */}
+        <div className="contents pin:block pin:sticky pin:top-0 pin:w-fit">
+          {/* 두 언어를 같은 자리에 겹쳐 두어, 전환해도 아래 위치가 움직이지 않게 함.
+              PC 폭은 본문의 1/3. 옆으로 지나가는 목록 제목과 살짝 겹쳐도 됨 */}
+          <div className="md:max-w-[calc((85vw-0.5rem)/3)] grid grid-cols-1">
+            {LANGUAGES.map(({ code }) => (
+              <div
+                key={code}
+                lang={code}
+                className={`[grid-area:1/1] ${
+                  code === 'ko' ? 'max-w-[85%]' : ''
+                } ${lang === code ? '' : 'invisible'}`}
+              >
+                <figure className="inline-block group">
+                  <span className="dotted-hover">
+                    {intro[code].name}
+                  </span>
+                  <Image
+                    src="/euna3.jpg"
+                    alt="profile"
+                    width={200}
+                    height={200}
+                    className="absolute top-0 left-0 z-[-1] scale-0 group-hover:scale-69 transition-transform duration-500 ease-out"
+                  />
+                </figure>
+                {intro[code].text.map((part) =>
+                  typeof part === 'string' ? (
+                    part
+                  ) : (
+                    <ArrowLink key={part.href} href={part.href}>
+                      {part.label}
+                    </ArrowLink>
+                  )
+                )}
+              </div>
+            ))}
+          </div>
 
-        {/* 스크롤하면 화면 맨 위에 고정. 모바일 배경은 아래 메뉴 줄의 블러가 함께 덮음.
-            PC는 겹치는 글자가 없어 투명(메뉴 줄이 함께 스크롤되는 낮은 창만 블러) */}
-        <div className="sticky top-0 z-20 mt-4 -ml-[15vw] -mr-2 h-[calc(1lh+2rem)] py-4 pl-[15vw] md:mx-0 md:w-fit md:bg-background/60 md:pl-0 md:backdrop-blur-md pin:bg-transparent pin:backdrop-blur-none">
-          {currentTime}
+          {/* 모바일과 낮은 창: 스크롤하면 화면 맨 위에 고정. 모바일 배경은 아래 메뉴 줄의 블러가 함께 덮음.
+              낮은 창은 메뉴 줄이 함께 스크롤되어 블러를 깖 */}
+          <div className="sticky top-0 z-20 mt-4 -ml-[15vw] -mr-2 h-[calc(1lh+2rem)] py-4 pl-[15vw] md:mx-0 md:w-fit md:bg-background/60 md:pl-0 md:backdrop-blur-md pin:bg-transparent pin:backdrop-blur-none">
+            {currentTime}
+          </div>
         </div>
 
         {/* 모바일: 스크롤하면 시간 줄 바로 아래에 고정.
             PC: 처음 보이는 자리에 고정(top을 비워 두면 원래 자리에 머묾). 바깥 div는 빠진 높이를 채움.
-            메뉴가 푸터를 가릴 만큼 낮은 창에서는 고정하지 않고, 목록과 겹치는 폭에서는 블러를 깖.
+            낮은 창에서는 메뉴가 푸터를 가리지 않도록 위 간격을 줄임(폭별 rem = 소개 글 + 메뉴 + 푸터 높이).
+            목록과 겹치는 폭에서는 블러를 깖.
             모바일 블러는 시간 줄까지 한 장(before)으로 덮고, 폭은 글자가 있는 만큼만 차지함 */}
-        <div className="mt-[calc(40vh-2rem)] h-[calc(2lh+2rem)] max-md:sticky max-md:top-[calc(1lh+1rem)] max-md:z-10">
+        <div className="mt-[calc(40vh-2rem)] md:mt-[max(0px,min(40vh-2rem,100vh-41rem))] lg:mt-[max(0px,min(40vh-2rem,100vh-35rem))] xl:mt-[max(0px,min(40vh-2rem,100vh-32rem))] h-[calc(2lh+2rem)] max-md:sticky max-md:top-[calc(1lh+1rem)] max-md:z-10">
           <ul className="max-md:relative max-md:w-fit max-md:max-w-[85vw] max-md:before:absolute max-md:before:-left-2 max-md:before:right-0 max-md:before:-top-[calc(1lh+1rem)] max-md:before:bottom-0 max-md:before:-z-10 max-md:before:bg-background/60 max-md:before:backdrop-blur-md pin:fixed left-0 z-10 flex gap-20 py-4 pin:pl-[15vw] pr-2 md:bg-background/60 md:backdrop-blur-md xl:bg-transparent xl:backdrop-blur-none">
             <Link href="https://www.instagram.com/ajangeunajang/" target="_blank">
               <Magnet>Instagram</Magnet>
@@ -360,13 +365,14 @@ export default function Home() {
         {/* 모바일: 근처에서 멈추면 메뉴 줄이 상단에 막 붙는 위치로 스냅.
             목록부터 푸터까지가 화면보다 길어 안쪽에서는 자유롭게 스크롤됨. scroll-mt는 고정된 두 줄 높이 + 위 간격 */}
         <div className="mt-[calc(5vh-1rem)] max-md:snap-start max-md:scroll-mt-[calc(3lh+2rem+5vh)]">
+          {/* 모바일: 안 보이는 언어는 자리를 차지하지 않게 해 푸터가 목록 바로 아래에 오게 함 */}
           <div className="grid grid-cols-1">
             {LANGUAGES.map(({ code }) => (
               <div
                 key={code}
                 lang={code}
                 className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-9 ${
-                  lang === code ? '' : 'invisible'
+                  lang === code ? '' : 'invisible max-md:hidden'
                 }`}
               >
                 {sections.map((section) => (
