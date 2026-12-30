@@ -33,7 +33,7 @@ export default function Home() {
     {
       year: '2022',
       title: '공공디자인 페스티벌 «길몸삶터», 문화역서울 284',
-      description: '〈기후 위기 대응 메뉴얼〉',
+      description: '〈기후 위기 대응 매뉴얼〉',
     },
     {
       year: '2022',
