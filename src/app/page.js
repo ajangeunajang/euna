@@ -314,9 +314,9 @@ export default function Home() {
         {/* 모바일: 스크롤하면 시간 줄 바로 아래에 고정.
             PC: 처음 보이는 자리에 고정(top을 비워 두면 원래 자리에 머묾). 바깥 div는 빠진 높이를 채움.
             메뉴가 푸터를 가릴 만큼 낮은 창에서는 고정하지 않고, 목록과 겹치는 폭에서는 블러를 깖.
-            모바일 블러는 시간 줄까지 한 장(before)으로 덮어 이음매가 없게 함 */}
+            모바일 블러는 시간 줄까지 한 장(before)으로 덮고, 폭은 글자가 있는 만큼만 차지함 */}
         <div className="mt-[calc(40vh-2rem)] h-[calc(2lh+2rem)] max-md:sticky max-md:top-[calc(1lh+1rem)] max-md:z-10">
-          <ul className="max-md:relative max-md:-ml-[15vw] max-md:-mr-2 max-md:pl-[15vw] max-md:before:absolute max-md:before:inset-x-0 max-md:before:-top-[calc(1lh+1rem)] max-md:before:bottom-0 max-md:before:-z-10 max-md:before:bg-background/60 max-md:before:backdrop-blur-md pin:fixed inset-x-0 z-10 flex gap-20 py-4 pin:pl-[15vw] pr-2 md:bg-background/60 md:backdrop-blur-md xl:right-auto xl:bg-transparent xl:backdrop-blur-none">
+          <ul className="max-md:relative max-md:w-fit max-md:max-w-[85vw] max-md:before:absolute max-md:before:-left-2 max-md:before:right-0 max-md:before:-top-[calc(1lh+1rem)] max-md:before:bottom-0 max-md:before:-z-10 max-md:before:bg-background/60 max-md:before:backdrop-blur-md pin:fixed left-0 z-10 flex gap-20 py-4 pin:pl-[15vw] pr-2 md:bg-background/60 md:backdrop-blur-md xl:bg-transparent xl:backdrop-blur-none">
             <Link href="https://www.instagram.com/ajangeunajang/" target="_blank">
               <Magnet>Instagram</Magnet>
             </Link>
