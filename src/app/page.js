@@ -156,6 +156,8 @@ const works = [
     year: '2026',
     titleHref:
       'https://www.cooperativeblue.kr/works/kncdc-choreo-connection?i=2',
+    image: '/projects/choreo-connection.jpg',
+    ratio: 760 / 649,
     en: {
       title:
         'Design for «KNCDC Choreo Connection 2026», Korea National Contemporary Dance Company',
@@ -169,6 +171,8 @@ const works = [
     year: '2025',
     titleHref:
       'https://www.cooperativeblue.kr/works/korea-singapore-50th-anniversary-of-diplomatic-relations-emblem-and-identity-guidelines',
+    image: '/projects/korea-singapore.jpg',
+    video: '/projects/korea-singapore.mp4',
     en: {
       title:
         '50th Anniversary of Korea–Singapore Diplomatic Relations, Commemorative Emblem & Design Guidelines',
@@ -181,6 +185,8 @@ const works = [
   {
     year: '2024',
     titleHref: 'https://www.cooperativeblue.kr/works/haters',
+    image: '/projects/haters.jpg',
+    ratio: 1092 / 750,
     en: {
       title:
         'Design for Immersive Robotic Performance «Gymnastics Dedicated to the Haters», Theater QUAD',
@@ -193,6 +199,8 @@ const works = [
   {
     year: '2023',
     titleHref: 'https://www.cooperativeblue.kr/works/emotions-at-play?i=1',
+    image: '/projects/emotions-at-play.jpg',
+    ratio: 501 / 630,
     en: {
       title:
         'Design for SWISS XR WEEK «Emotions at Play», 60th Anniversary of Korea–Switzerland Diplomatic Relations',
@@ -205,6 +213,10 @@ const works = [
   {
     year: '2020—2024',
     titleHref: 'https://www.cooperativeblue.kr/works/karts-newspaper',
+    image: '/projects/karts-newspaper.jpg',
+    // 곱하기 없이 글자 위에 그대로 덮음
+    multiply: false,
+    ratio: 602 / 931,
     en: {
       title:
         'Korea National University of Arts (K-ARTS) Newspaper Editorial Design',
@@ -273,11 +285,11 @@ function WorkLink({ href, whole = false, children }) {
 }
 
 // 화면 한가운데에 나타나는 프로젝트 이미지. 자리를 차지하지 않고, 마우스를 가로채지 않음.
-// 반전한 이미지를 맨 위에 difference로 겹침: 흰 배경에서는 원래 이미지로 보이고, 글자와 겹친 곳만 글자색이 반전됨
+// 이미지를 맨 위에 곱하기로 겹침: 흰 배경에서는 원래 이미지로 보이고, 글자는 이미지 위에 잉크처럼 비침
 const PROJECT_MEDIA =
-  'pointer-events-none fixed top-1/2 left-1/2 z-30 -translate-1/2 scale-0 invert mix-blend-difference transition-transform duration-500 ease-out group-hover/project:scale-100 group-has-[:focus-visible]/project:scale-100 group-data-[open=true]/project:scale-100 motion-reduce:transition-none';
+  'pointer-events-none fixed top-1/2 left-1/2 z-30 -translate-1/2 scale-0 transition-transform duration-500 ease-out group-hover/project:scale-100 group-has-[:focus-visible]/project:scale-100 group-data-[open=true]/project:scale-100 motion-reduce:transition-none';
 
-function ProjectImage({ src, ratio = 16 / 9 }) {
+function ProjectImage({ src, ratio = 16 / 9, multiply = true }) {
   return (
     <Image
       src={src}
@@ -289,7 +301,9 @@ function ProjectImage({ src, ratio = 16 / 9 }) {
         aspectRatio: ratio,
         width: `min(80vw, 48rem, ${70 * ratio}vh)`,
       }}
-      className={`${PROJECT_MEDIA} max-w-none object-cover`}
+      className={`${PROJECT_MEDIA} ${
+        multiply ? 'mix-blend-multiply' : ''
+      } max-w-none object-cover`}
     />
   );
 }
@@ -336,7 +350,7 @@ function ProjectVideo({ src, poster, open }) {
       loop
       playsInline
       aria-hidden="true"
-      className={`${PROJECT_MEDIA} h-[min(70vh,48rem)] w-auto max-w-[80vw]`}
+      className={`${PROJECT_MEDIA} mix-blend-multiply h-[min(70vh,48rem)] w-auto max-w-[80vw]`}
     />
   );
 }
@@ -554,6 +568,7 @@ export default function Home() {
                                   <ProjectImage
                                     src={item.image}
                                     ratio={item.ratio}
+                                    multiply={item.multiply}
                                   />
                                 )
                               )}
