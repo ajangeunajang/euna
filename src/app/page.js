@@ -273,8 +273,8 @@ export default function Home() {
         {/* PC: 자기소개와 시간을 처음 자리에 함께 고정. 모바일과 낮은 창에서는 이 묶음이 없는 것처럼 동작(contents) */}
         <div className="contents pin:block pin:sticky pin:top-0 pin:w-fit">
           {/* 두 언어를 같은 자리에 겹쳐 두어, 전환해도 아래 위치가 움직이지 않게 함.
-              PC 폭은 본문의 1/3. 옆으로 지나가는 목록 제목과 살짝 겹쳐도 됨 */}
-          <div className="md:max-w-[calc((85vw-0.5rem)/3)] grid grid-cols-1">
+              PC 폭은 창 너비와 상관없이 고정. 좁은 창에서 옆 목록과 겹쳐도 됨 */}
+          <div className="md:w-[34rem] grid grid-cols-1">
             {LANGUAGES.map(({ code }) => (
               <div
                 key={code}
@@ -317,10 +317,10 @@ export default function Home() {
 
         {/* 모바일: 스크롤하면 시간 줄 바로 아래에 고정.
             PC: 처음 보이는 자리에 고정(top을 비워 두면 원래 자리에 머묾). 바깥 div는 빠진 높이를 채움.
-            낮은 창에서는 메뉴가 푸터를 가리지 않도록 위 간격을 줄임(폭별 rem = 소개 글 + 메뉴 + 푸터 높이).
+            낮은 창에서는 메뉴가 푸터를 가리지 않도록 위 간격을 줄임(30rem = 소개 글 + 시간 + 메뉴 + 푸터 높이).
             목록과 겹치는 폭에서는 블러를 깖.
             모바일 블러는 시간 줄까지 한 장(before)으로 덮고, 폭은 글자가 있는 만큼만 차지함 */}
-        <div className="mt-[calc(40vh-2rem)] md:mt-[max(0px,min(40vh-2rem,100vh-41rem))] lg:mt-[max(0px,min(40vh-2rem,100vh-35rem))] xl:mt-[max(0px,min(40vh-2rem,100vh-32rem))] h-[calc(2lh+2rem)] max-md:sticky max-md:top-[calc(1lh+1rem)] max-md:z-10">
+        <div className="mt-[calc(40vh-2rem)] md:mt-[max(0px,min(40vh-2rem,100vh-30rem))] h-[calc(2lh+2rem)] max-md:sticky max-md:top-[calc(1lh+1rem)] max-md:z-10">
           <ul className="max-md:relative max-md:w-fit max-md:max-w-[85vw] max-md:before:absolute max-md:before:-left-2 max-md:before:right-0 max-md:before:-top-[calc(1lh+1rem)] max-md:before:bottom-0 max-md:before:-z-10 max-md:before:bg-background/60 max-md:before:backdrop-blur-md pin:fixed left-0 z-10 flex gap-20 py-4 pin:pl-[15vw] pr-2 md:bg-background/60 md:backdrop-blur-md xl:bg-transparent xl:backdrop-blur-none">
             <Link href="https://www.instagram.com/ajangeunajang/" target="_blank">
               <Magnet>Instagram</Magnet>
