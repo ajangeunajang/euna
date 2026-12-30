@@ -21,7 +21,8 @@ export default function Home() {
     },
     {
       year: '2024',
-      title: 'RCA×KARTS 협력 기획전 «Reverse Alchemy», 명동 온드림 소사이어티',
+      title:
+        'RCA×KARTS Collaborative Exhibition «Reverse Alchemy», Ondream Society, Seoul',
       description: 'Interactive Media Installation 〈iMessage〉',
     },
     {
