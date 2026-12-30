@@ -389,7 +389,7 @@ export default function Home() {
                         {section.items.map((item, index) => (
                           <tr key={index}>
                             {item.year && (
-                              <td className="md:w-[10em] w-[3.5em] align-top">
+                              <td className="md:w-[7em] w-[3.5em] align-top">
                                 {item.year}
                               </td>
                             )}
