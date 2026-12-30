@@ -34,8 +34,7 @@ const intro = {
   },
 };
 
-// 테이블 데이터를 객체 배열로 정리
-const tableData = [
+const exhibitions = [
   {
     year: '2026',
     en: {
@@ -131,6 +130,82 @@ const tableData = [
       description: '〈우주의 끝〉',
     },
   },
+];
+
+const works = [
+  {
+    year: '2026',
+    en: {
+      title:
+        'Design for «KNCDC Choreo Connection 2026», Korea National Contemporary Dance Company',
+    },
+    ko: {
+      title:
+        '국립현대무용단 «코레오커넥션 2026» 그래픽 디자인',
+    },
+  },
+  {
+    year: '2025',
+    en: {
+      title:
+        '50th Anniversary of Korea–Singapore Diplomatic Relations, Commemorative Emblem & Design Guidelines',
+    },
+    ko: {
+      title:
+        '한국–싱가포르 수교 50주년 기념 상징 및 디자인 가이드라인',
+    },
+  },
+  {
+    year: '2024',
+    en: {
+      title:
+        'Design for Immersive Robotic Performance «Gymnastics Dedicated to the Haters», Theater QUAD',
+    },
+    ko: {
+      title:
+        '대학로극장 쿼드 이머시브 로봇퍼포먼스 «Haters에게 바치는 체조» 그래픽 디자인',
+    },
+  },
+  {
+    year: '2023',
+    en: {
+      title:
+        'Design for SWISS XR WEEK «Emotions at Play», 60th Anniversary of Korea–Switzerland Diplomatic Relations',
+    },
+    ko: {
+      title:
+        '한국–스위스 수교 60주년 SWISS XR WEEK «Emotions at Play» 그래픽 디자인',
+    },
+  },
+  {
+    year: '2020—2024',
+    en: {
+      title:
+        'Korea National University of Arts (K-ARTS) Newspaper Editorial Design',
+    },
+    ko: {
+      title:
+        '한국예술종합학교 신문 디자인',
+    },
+  },
+];
+
+const education = [
+  {
+    en: { title: 'M.S. in Culture Technology (Current), KAIST' },
+    ko: { title: 'KAIST 문화기술대학원 재학' },
+  },
+  {
+    en: { title: 'B.F.A. in Design, Korea National University of Arts' },
+    ko: { title: '한국예술종합학교 미술원 디자인과 졸업' },
+  },
+];
+
+// 아래로 나열되는 목록
+const sections = [
+  { id: 'exhibition', en: 'Exhibition', ko: 'Exhibition', items: exhibitions },
+  { id: 'works', en: 'Selected Works', ko: 'Selected Works', items: works },
+  { id: 'education', en: 'Education', ko: 'Education', items: education },
 ];
 
 export default function Home() {
@@ -258,27 +333,34 @@ export default function Home() {
         </ul>
         <div className="mt-[5vh] grid grid-cols-1">
           {LANGUAGES.map(({ code }) => (
-            <table
+            <div
               key={code}
               lang={code}
-              className={`[grid-area:1/1] self-start justify-self-start md:ml-[30vw] ml-[20vw] border-collapse ${
+              className={`[grid-area:1/1] md:ml-[30vw] ml-[20vw] self-start grid grid-cols-1 gap-9 ${
                 lang === code ? '' : 'invisible'
               }`}
             >
-              <tbody>
-                {tableData.map((item, index) => (
-                  <tr key={index} className="h-auto border-b-12 border-white">
-                    <td className="md:w-[10em] w-[3.5em] align-top">
-                      {item.year}
-                    </td>
-                    <td className="align-top">
-                      <h3 className="inline-block">{item[code].title}</h3>
-                      <p>{item[code].description}</p>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+              {sections.map((section) => (
+                <section key={section.id}>
+                  <h2 className="mb-3">{section[code]}</h2>
+                  <table className="border-collapse">
+                    <tbody>
+                      {section.items.map((item, index) => (
+                        <tr key={index}>
+                          <td className="md:w-[10em] w-[3.5em] align-top">
+                            {item.year}
+                          </td>
+                          <td className="align-top">
+                            <h3 className="inline-block">{item[code].title}</h3>
+                            <p>{item[code].description}</p>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </section>
+              ))}
+            </div>
           ))}
         </div>
       </main>
