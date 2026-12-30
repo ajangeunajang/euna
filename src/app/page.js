@@ -216,7 +216,7 @@ const works = [
     year: '2020—2024',
     titleHref: 'https://www.cooperativeblue.kr/works/karts-newspaper',
     image: '/projects/karts-newspaper.jpg',
-    // 곱하기 없이 글자 위에 그대로 덮음
+    // 곱하기 없이 글자 뒤에 둠
     multiply: false,
     ratio: 602 / 931,
     en: {
@@ -249,12 +249,25 @@ const sections = [
 ];
 
 // 새 탭으로 열리는 링크. 호버하면 점선이 그려지고 뒤에 ↗가 붙음
-function ArrowLink({ children, ...props }) {
+// arrowOnly면 모바일에서 ↗만 눌림. 글자를 탭하면 뒤의 프로젝트가 눌려 이미지가 뜸
+function ArrowLink({ children, arrowOnly = false, ...props }) {
   return (
-    <Link target="_blank" className="group" {...props}>
+    <Link
+      target="_blank"
+      className={`group ${arrowOnly ? 'touch:pointer-events-none' : ''}`}
+      {...props}
+    >
       <span className="dotted-hover">{children}</span>
       {/* 글자 ↗는 기기마다 모양이 달라 SVG로 그림. nowrap은 화살표만 다음 줄로 넘어가는 것을 막음 */}
-      <span aria-hidden="true" className="whitespace-nowrap">
+      <span
+        aria-hidden="true"
+        className={`whitespace-nowrap ${
+          arrowOnly
+            ? // 손가락으로 누르기 쉽게 보이는 것보다 넓게 눌림
+              'touch:pointer-events-auto touch:relative touch:before:absolute touch:before:-inset-x-3 touch:before:-inset-y-1.5'
+            : ''
+        }`}
+      >
         {'\u00A0'}
         <svg
           viewBox="0 0 8 8"
@@ -278,7 +291,11 @@ function WorkLink({ href, whole = false, children }) {
   return (
     <>
       {before}
-      <ArrowLink href={href} lang={/[가-힣]/.test(work) ? 'ko' : 'en'}>
+      <ArrowLink
+        arrowOnly
+        href={href}
+        lang={/[가-힣]/.test(work) ? 'ko' : 'en'}
+      >
         {work}
       </ArrowLink>
       {after}
@@ -289,7 +306,7 @@ function WorkLink({ href, whole = false, children }) {
 // 화면 한가운데에 나타나는 프로젝트 이미지. 자리를 차지하지 않고, 마우스를 가로채지 않음.
 // 이미지를 맨 위에 곱하기로 겹침: 흰 배경에서는 원래 이미지로 보이고, 글자는 이미지 위에 잉크처럼 비침
 const PROJECT_MEDIA =
-  'pointer-events-none fixed top-1/2 left-1/2 z-30 -translate-1/2 scale-0 transition-transform duration-500 ease-out group-hover/project:scale-100 group-has-[:focus-visible]/project:scale-100 group-data-[open=true]/project:scale-100 motion-reduce:transition-none';
+  'pointer-events-none fixed top-1/2 left-1/2 -translate-1/2 scale-0 transition-transform duration-500 ease-out group-hover/project:scale-100 group-has-[:focus-visible]/project:scale-100 group-data-[open=true]/project:scale-100 motion-reduce:transition-none';
 
 function ProjectImage({ src, ratio = 16 / 9, multiply = true }) {
   return (
@@ -304,7 +321,7 @@ function ProjectImage({ src, ratio = 16 / 9, multiply = true }) {
         width: `min(80vw, 48rem, ${70 * ratio}vh)`,
       }}
       className={`${PROJECT_MEDIA} ${
-        multiply ? 'mix-blend-multiply' : ''
+        multiply ? 'z-30 mix-blend-multiply' : '-z-10'
       } max-w-none object-cover`}
     />
   );
@@ -352,7 +369,7 @@ function ProjectVideo({ src, poster, open }) {
       loop
       playsInline
       aria-hidden="true"
-      className={`${PROJECT_MEDIA} mix-blend-multiply h-[min(70vh,48rem)] w-auto max-w-[80vw]`}
+      className={`${PROJECT_MEDIA} z-30 mix-blend-multiply h-[min(70vh,48rem)] w-auto max-w-[80vw]`}
     />
   );
 }
@@ -511,7 +528,7 @@ export default function Home() {
         </div>
         {/* 모바일: 근처에서 멈추면 메뉴 줄이 상단에 막 붙는 위치로 스냅.
             목록부터 푸터까지가 화면보다 길어 안쪽에서는 자유롭게 스크롤됨. scroll-mt는 고정된 두 줄 높이 + 위 간격 */}
-        <div className="mt-[calc(5vh-1rem)] max-md:snap-start max-md:scroll-mt-[calc(3lh+2rem+5vh)]">
+        <div className="mt-[calc(10vh-1rem)] md:mt-[calc(5vh-1rem)] max-md:snap-start max-md:scroll-mt-[calc(3lh+2rem+10vh)]">
           {/* 모바일: 안 보이는 언어는 자리를 차지하지 않게 해 푸터가 목록 바로 아래에 오게 함 */}
           <div className="grid grid-cols-1">
             {LANGUAGES.map(({ code }) => (
