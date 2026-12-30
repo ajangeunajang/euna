@@ -23,6 +23,7 @@ export default function Home() {
       year: '2024',
       title:
         'RCA×KARTS Collaborative Exhibition «Reverse Alchemy», Ondream Society, Seoul',
+      description: 'Interactive Media Installation 〈iMessage〉',
     },
     {
       year: '2023',
