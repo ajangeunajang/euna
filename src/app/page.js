@@ -16,7 +16,7 @@ export default function Home() {
     {
       year: '2024',
       title:
-        '2024 Singapore Design Week «Echoes for Tomorrow», LASALLE College of the Arts',
+        'Singapore Design Week «Echoes for Tomorrow», LASALLE College of the Arts',
       description: "Interactive Media Installation 〈Oh, it's nothing〉",
     },
     {
