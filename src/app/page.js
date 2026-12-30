@@ -336,14 +336,17 @@ export default function Home() {
             <div
               key={code}
               lang={code}
-              className={`[grid-area:1/1] md:ml-[30vw] ml-[20vw] self-start grid grid-cols-1 gap-9 ${
+              className={`[grid-area:1/1] ml-[20vw] md:ml-0 self-start grid grid-cols-1 gap-9 ${
                 lang === code ? '' : 'invisible'
               }`}
             >
               {sections.map((section) => (
-                <section key={section.id}>
-                  <h2 className="mb-3">{section[code]}</h2>
-                  <table className="border-collapse">
+                <section
+                  key={section.id}
+                  className="md:grid md:grid-cols-[30vw_1fr]"
+                >
+                  <h2 className="mb-3 md:mb-0">{section[code]}</h2>
+                  <table className="border-collapse justify-self-start self-start">
                     <tbody>
                       {section.items.map((item, index) => (
                         <tr key={index}>
