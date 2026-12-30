@@ -378,7 +378,8 @@ export default function Home() {
                 {sections.map((section) => (
                   <section
                     key={section.id}
-                    className="grid grid-cols-[20vw_1fr] md:block"
+                    // 모바일: 가장 긴 제목(Selected Works) 바로 옆, 화면 왼쪽에서 9.75rem 지점부터 목록 시작
+                    className="grid grid-cols-[calc(9.75rem-15vw)_1fr] md:block"
                   >
                     {/* 모바일: 본문 여백(15vw)을 상쇄해 화면 왼쪽 끝에서 8px만 띄움 */}
                     <h2 className="ml-[calc(8px-15vw)] md:mb-3 md:-ml-10">
@@ -389,7 +390,7 @@ export default function Home() {
                         {section.items.map((item, index) => (
                           <tr key={index}>
                             {item.year && (
-                              <td className="md:w-[7em] w-[3.5em] align-top">
+                              <td className="md:w-[7em] w-[6em] whitespace-nowrap align-top">
                                 {item.year}
                               </td>
                             )}
