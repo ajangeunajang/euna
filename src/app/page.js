@@ -38,6 +38,8 @@ const intro = {
 const exhibitions = [
   {
     year: '2026',
+    // 작품명(description)에 걸리는 링크
+    href: 'https://www.youtube.com/watch?v=LRYFiHAbCWM',
     en: {
       title:
         'HCI Korea 2026 Creative Award, Sono Belle Vivaldi Park Convention Center',
@@ -52,6 +54,7 @@ const exhibitions = [
   },
   {
     year: '2025',
+    href: 'https://www.youtube.com/watch?v=tSjoPw6JVU8',
     en: {
       title:
         'HCI Korea 2025 Creative Award, Sono Belle Vivaldi Park Convention Center',
@@ -209,6 +212,19 @@ const sections = [
   { id: 'education', en: 'Education', ko: 'Education', items: education },
 ];
 
+// 새 탭으로 열리는 링크. 호버하면 점선이 그려지고 뒤에 ↗가 붙음
+function ArrowLink({ children, ...props }) {
+  return (
+    <Link target="_blank" className="group" {...props}>
+      <span className="dotted-hover">{children}</span>
+      {'\u00A0'}
+      <span aria-hidden="true" className="font-[system-ui]">
+        {'↗\uFE0E'}
+      </span>
+    </Link>
+  );
+}
+
 export default function Home() {
   const [currentTime, setCurrentTime] = useState('');
   const [lang, setLang] = useState('en');
@@ -280,35 +296,27 @@ export default function Home() {
                 typeof part === 'string' ? (
                   part
                 ) : (
-                  <Link
-                    key={part.href}
-                    href={part.href}
-                    target="_blank"
-                    className="group"
-                  >
-                    <span className="dotted-hover">
-                      {part.label}
-                    </span>
-                    {'\u00A0'}
-                    <span aria-hidden="true" className="font-[system-ui]">
-                      {'↗\uFE0E'}
-                    </span>
-                  </Link>
+                  <ArrowLink key={part.href} href={part.href}>
+                    {part.label}
+                  </ArrowLink>
                 )
               )}
             </div>
           ))}
         </div>
 
-        {/* 스크롤하면 화면 맨 위에 고정. 아래로 지나가는 글자는 흰 배경으로 가림 */}
-        <div className="sticky top-0 z-20 mt-4 -ml-[15vw] -mr-2 h-[calc(1lh+2rem)] bg-background py-4 pl-[15vw] xl:mx-0 xl:w-fit xl:pl-0">
+        {/* 스크롤하면 화면 맨 위에 고정. 모바일 배경은 아래 메뉴 줄의 블러가 함께 덮음.
+            PC는 겹치는 글자가 없어 투명(메뉴 줄이 함께 스크롤되는 낮은 창만 블러) */}
+        <div className="sticky top-0 z-20 mt-4 -ml-[15vw] -mr-2 h-[calc(1lh+2rem)] py-4 pl-[15vw] md:mx-0 md:w-fit md:bg-background/60 md:pl-0 md:backdrop-blur-md pin:bg-transparent pin:backdrop-blur-none">
           {currentTime}
         </div>
 
-        {/* 처음 보이는 자리에 고정(top을 비워 두면 원래 자리에 머묾). 바깥 div는 빠진 높이를 채움.
-            메뉴가 푸터를 가릴 만큼 낮은 창에서는 고정하지 않고, 목록과 겹치는 폭에서는 흰 배경으로 가림 */}
-        <div className="mt-[calc(40vh-2rem)] h-[calc(2lh+2rem)]">
-          <ul className="pin:fixed inset-x-0 z-10 flex gap-20 bg-background py-4 pin:pl-[15vw] pr-2 xl:right-auto xl:bg-transparent">
+        {/* 모바일: 스크롤하면 시간 줄 바로 아래에 고정.
+            PC: 처음 보이는 자리에 고정(top을 비워 두면 원래 자리에 머묾). 바깥 div는 빠진 높이를 채움.
+            메뉴가 푸터를 가릴 만큼 낮은 창에서는 고정하지 않고, 목록과 겹치는 폭에서는 블러를 깖.
+            모바일 블러는 시간 줄까지 한 장(before)으로 덮어 이음매가 없게 함 */}
+        <div className="mt-[calc(40vh-2rem)] h-[calc(2lh+2rem)] max-md:sticky max-md:top-[calc(1lh+1rem)] max-md:z-10">
+          <ul className="max-md:relative max-md:-ml-[15vw] max-md:-mr-2 max-md:pl-[15vw] max-md:before:absolute max-md:before:inset-x-0 max-md:before:-top-[calc(1lh+1rem)] max-md:before:bottom-0 max-md:before:-z-10 max-md:before:bg-background/60 max-md:before:backdrop-blur-md pin:fixed inset-x-0 z-10 flex gap-20 py-4 pin:pl-[15vw] pr-2 md:bg-background/60 md:backdrop-blur-md xl:right-auto xl:bg-transparent xl:backdrop-blur-none">
             <Link href="https://www.instagram.com/ajangeunajang/" target="_blank">
               <Magnet>Instagram</Magnet>
             </Link>
@@ -378,7 +386,23 @@ export default function Home() {
                           )}
                           <td className="align-top">
                             <h3 className="inline-block">{item[code].title}</h3>
-                            <p>{item[code].description}</p>
+                            <p>
+                              {item.href ? (
+                                <ArrowLink
+                                  href={item.href}
+                                  // 점선 간격이 글자에 맞도록 작품명의 언어를 표시
+                                  lang={
+                                    /[가-힣]/.test(item[code].description)
+                                      ? 'ko'
+                                      : 'en'
+                                  }
+                                >
+                                  {item[code].description}
+                                </ArrowLink>
+                              ) : (
+                                item[code].description
+                              )}
+                            </p>
                           </td>
                         </tr>
                       ))}

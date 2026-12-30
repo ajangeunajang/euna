@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
-/* 메뉴 줄을 고정해도 푸터를 가리지 않을 만큼 높은 창.
+/* PC에서 메뉴 줄을 제자리에 고정해도 푸터를 가리지 않을 만큼 높은 창.
    768~1023px 폭은 소개 글이 길어 메뉴가 더 아래에 놓이므로 기준이 더 높음 */
 @custom-variant pin {
-  @media (min-height: 660px) and (max-width: 767px), (min-height: 660px) and (min-width: 1024px), (min-height: 780px) {
+  @media (min-width: 1024px) and (min-height: 660px), (min-width: 768px) and (min-height: 780px) {
     @slot;
   }
 }
