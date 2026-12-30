@@ -152,7 +152,7 @@ const works = [
     },
     ko: {
       title:
-        '한국–싱가포르 수교 50주년 기념 상징 및 디자인 가이드라인',
+        '한국–싱가포르 수교 50주년 기념 상징 및 디자인 가이드라인 개발',
     },
   },
   {
@@ -192,12 +192,12 @@ const works = [
 
 const education = [
   {
-    en: { title: 'M.S. in Culture Technology (Current), KAIST' },
-    ko: { title: 'KAIST 문화기술대학원 재학' },
-  },
-  {
     en: { title: 'B.F.A. in Design, Korea National University of Arts' },
     ko: { title: '한국예술종합학교 미술원 디자인과 졸업' },
+  },
+  {
+    en: { title: 'M.S. in Culture Technology (Current), KAIST' },
+    ko: { title: 'KAIST 문화기술대학원 재학' },
   },
 ];
 
@@ -336,23 +336,28 @@ export default function Home() {
             <div
               key={code}
               lang={code}
-              className={`[grid-area:1/1] ml-[20vw] md:ml-0 self-start grid grid-cols-1 gap-9 ${
+              className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-9 ${
                 lang === code ? '' : 'invisible'
               }`}
             >
               {sections.map((section) => (
                 <section
                   key={section.id}
-                  className="md:grid md:grid-cols-[30vw_1fr]"
+                  className="grid grid-cols-[20vw_1fr] md:block"
                 >
-                  <h2 className="mb-3 md:mb-0">{section[code]}</h2>
-                  <table className="border-collapse justify-self-start self-start">
+                  {/* 모바일: 본문 여백(15vw)을 상쇄해 화면 왼쪽 끝에서 8px만 띄움 */}
+                  <h2 className="ml-[calc(8px-15vw)] md:mb-3 md:-ml-10">
+                    {section[code]}
+                  </h2>
+                  <table className="border-collapse self-start justify-self-start">
                     <tbody>
                       {section.items.map((item, index) => (
                         <tr key={index}>
-                          <td className="md:w-[10em] w-[3.5em] align-top">
-                            {item.year}
-                          </td>
+                          {item.year && (
+                            <td className="md:w-[10em] w-[3.5em] align-top">
+                              {item.year}
+                            </td>
+                          )}
                           <td className="align-top">
                             <h3 className="inline-block">{item[code].title}</h3>
                             <p>{item[code].description}</p>
