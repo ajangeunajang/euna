@@ -318,7 +318,7 @@ export default function Home() {
 
           {/* 모바일과 낮은 창: 스크롤하면 화면 맨 위에 고정. 모바일 배경은 아래 메뉴 줄의 블러가 함께 덮음.
               낮은 창은 메뉴 줄이 함께 스크롤되어 블러를 깖 */}
-          <div className="sticky top-0 z-20 mt-4 -ml-[15vw] -mr-2 h-[calc(1lh+2rem)] py-4 pl-[15vw] md:mx-0 md:w-fit md:bg-background/60 md:pl-0 md:backdrop-blur-md pin:bg-transparent pin:backdrop-blur-none">
+          <div className="sticky top-0 z-20 mt-4 -ml-[15vw] -mr-2 h-[calc(1lh+2rem)] py-4 pl-[15vw] md:mx-0 md:w-fit md:bg-background/50 md:pl-0 md:backdrop-blur-[3px] pin:bg-transparent pin:backdrop-blur-none">
             {currentTime}
           </div>
         </div>
@@ -329,7 +329,7 @@ export default function Home() {
             목록과 겹치는 폭에서는 블러를 깖.
             모바일 블러는 시간 줄까지 한 장(before)으로 덮고, 폭은 글자가 있는 만큼만 차지함 */}
         <div className="mt-[calc(40vh-2rem)] md:mt-[max(0px,min(40vh-2rem,100vh-30rem))] h-[calc(2lh+2rem)] max-md:sticky max-md:top-[calc(1lh+1rem)] max-md:z-10">
-          <ul className="max-md:relative max-md:w-fit max-md:max-w-[85vw] max-md:before:absolute max-md:before:-left-2 max-md:before:right-0 max-md:before:-top-[calc(1lh+1rem)] max-md:before:bottom-0 max-md:before:-z-10 max-md:before:bg-background/60 max-md:before:backdrop-blur-md pin:fixed left-0 z-10 flex gap-[min(5rem,16vw)] md:gap-20 py-4 pin:pl-[15vw] pr-2 md:bg-background/60 md:backdrop-blur-md xl:bg-transparent xl:backdrop-blur-none">
+          <ul className="max-md:relative max-md:w-fit max-md:max-w-[85vw] max-md:before:absolute max-md:before:-left-2 max-md:before:right-0 max-md:before:-top-[calc(1lh+1rem)] max-md:before:bottom-0 max-md:before:-z-10 max-md:before:bg-background/50 max-md:before:backdrop-blur-[3px] pin:fixed left-0 z-10 flex gap-[min(5rem,16vw)] md:gap-20 py-4 pin:pl-[15vw] pr-2 md:bg-background/50 md:backdrop-blur-[3px] xl:bg-transparent xl:backdrop-blur-none">
             <Link href="https://www.instagram.com/ajangeunajang/" target="_blank">
               <Magnet>Instagram</Magnet>
             </Link>
