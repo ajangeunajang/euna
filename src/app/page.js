@@ -2,7 +2,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import Magnet from './Magnet';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 const LANGUAGES = [
   { code: 'en', label: 'EN' },
@@ -40,6 +40,10 @@ const exhibitions = [
     year: '2026',
     // description 안의 작품명(「」, 〈〉)에 걸리는 링크
     href: 'https://www.youtube.com/watch?v=LRYFiHAbCWM',
+    // 호버(모바일은 탭)하면 글자 뒤에 나타나는 이미지. public 폴더의 파일은 '/파일명'으로 적음
+    image: '/projects/reminisce.jpg',
+    // 이미지 대신 재생할 영상. image는 영상의 첫 장면으로, 불러오는 동안 보임
+    video: '/projects/reminisce.mp4',
     en: {
       title:
         'HCI Korea 2026 Creative Award, Sono Belle Vivaldi Park Convention Center',
@@ -55,6 +59,7 @@ const exhibitions = [
   {
     year: '2025',
     href: 'https://www.youtube.com/watch?v=tSjoPw6JVU8',
+    image: '/projects/imessage-2025.jpg',
     en: {
       title:
         'HCI Korea 2025 Creative Award, Sono Belle Vivaldi Park Convention Center',
@@ -69,6 +74,9 @@ const exhibitions = [
   {
     year: '2024',
     href: 'https://www.youtube.com/watch?v=6zZ3iuBIEH4',
+    image: '/projects/oh-its-nothing.jpg',
+    // 16:9가 아닌 이미지의 가로/세로 비율
+    ratio: 611 / 579,
     en: {
       title:
         'Singapore Design Week «Echoes for Tomorrow», LASALLE College of the Arts',
@@ -117,6 +125,10 @@ const exhibitions = [
   },
   {
     year: '2022',
+    // title 안의 전시명(«»)에 걸리는 링크. Selected Works에서는 title 전체에 걸림
+    titleHref: 'https://www.cooperativeblue.kr/works/from-square-to-circle',
+    image: '/projects/from-square-to-circle.jpg',
+    ratio: 1136 / 666,
     en: {
       title:
         'Bokdo Gallery, School of Visual Arts, Korea National University of Arts «○ from □»',
@@ -127,6 +139,7 @@ const exhibitions = [
   },
   {
     year: '2020',
+    titleHref: 'https://100films100posters.com/posters',
     en: {
       title: 'Jeonju International Film Festival «100 Films 100 Posters»',
       description: '〈The End of the Universe〉',
@@ -141,6 +154,8 @@ const exhibitions = [
 const works = [
   {
     year: '2026',
+    titleHref:
+      'https://www.cooperativeblue.kr/works/kncdc-choreo-connection?i=2',
     en: {
       title:
         'Design for «KNCDC Choreo Connection 2026», Korea National Contemporary Dance Company',
@@ -152,6 +167,8 @@ const works = [
   },
   {
     year: '2025',
+    titleHref:
+      'https://www.cooperativeblue.kr/works/korea-singapore-50th-anniversary-of-diplomatic-relations-emblem-and-identity-guidelines',
     en: {
       title:
         '50th Anniversary of Korea–Singapore Diplomatic Relations, Commemorative Emblem & Design Guidelines',
@@ -163,6 +180,7 @@ const works = [
   },
   {
     year: '2024',
+    titleHref: 'https://www.cooperativeblue.kr/works/haters',
     en: {
       title:
         'Design for Immersive Robotic Performance «Gymnastics Dedicated to the Haters», Theater QUAD',
@@ -174,6 +192,7 @@ const works = [
   },
   {
     year: '2023',
+    titleHref: 'https://www.cooperativeblue.kr/works/emotions-at-play?i=1',
     en: {
       title:
         'Design for SWISS XR WEEK «Emotions at Play», 60th Anniversary of Korea–Switzerland Diplomatic Relations',
@@ -185,6 +204,7 @@ const works = [
   },
   {
     year: '2020—2024',
+    titleHref: 'https://www.cooperativeblue.kr/works/karts-newspaper',
     en: {
       title:
         'Korea National University of Arts (K-ARTS) Newspaper Editorial Design',
@@ -235,23 +255,105 @@ function ArrowLink({ children, ...props }) {
   );
 }
 
-// 설명에서 작품명(「」, 〈〉)에만 링크를 걺. 점선 간격이 글자에 맞도록 작품명의 언어를 표시
-function WorkLink({ href, children }) {
-  const start = children.search(/[「〈]/);
-  const work = children.slice(start);
+// 작품명(「」, 〈〉)이나 전시명(«»)에만 링크를 걺. whole이면 문장 전체에 걺. 점선 간격이 글자에 맞도록 작품명의 언어를 표시
+function WorkLink({ href, whole = false, children }) {
+  const work = whole
+    ? children
+    : children.match(/「.*?」|〈.*?〉|«.*?»/)[0];
+  const [before, after] = children.split(work);
   return (
     <>
-      {children.slice(0, start)}
+      {before}
       <ArrowLink href={href} lang={/[가-힣]/.test(work) ? 'ko' : 'en'}>
         {work}
       </ArrowLink>
+      {after}
     </>
+  );
+}
+
+// 화면 한가운데에 나타나는 프로젝트 이미지. 자리를 차지하지 않고, 마우스를 가로채지 않음.
+// 반전한 이미지를 맨 위에 difference로 겹침: 흰 배경에서는 원래 이미지로 보이고, 글자와 겹친 곳만 글자색이 반전됨
+const PROJECT_MEDIA =
+  'pointer-events-none fixed top-1/2 left-1/2 z-30 -translate-1/2 scale-0 invert mix-blend-difference transition-transform duration-500 ease-out group-hover/project:scale-100 group-has-[:focus-visible]/project:scale-100 group-data-[open=true]/project:scale-100 motion-reduce:transition-none';
+
+function ProjectImage({ src, ratio = 16 / 9 }) {
+  return (
+    <Image
+      src={src}
+      alt=""
+      width={640}
+      height={Math.round(640 / ratio)}
+      // 세로로 길어도 화면 높이의 70%를 넘지 않게 함
+      style={{
+        aspectRatio: ratio,
+        width: `min(80vw, 48rem, ${70 * ratio}vh)`,
+      }}
+      className={`${PROJECT_MEDIA} max-w-none object-cover`}
+    />
+  );
+}
+
+// 보이는 동안에만 처음부터 소리 없이 반복 재생. 파일은 처음 재생할 때 불러옴
+function ProjectVideo({ src, poster, open }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const video = ref.current;
+    const project = video.closest('[data-project]');
+    const play = () => {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      video.muted = true;
+      video.currentTime = 0;
+      // 절전 모드 등으로 재생이 막히면 첫 장면만 보임
+      video.play().catch(() => {});
+    };
+    const pause = () => video.pause();
+    const enter = (event) => event.pointerType === 'mouse' && play();
+    const leave = (event) => event.pointerType === 'mouse' && pause();
+
+    if (open) play();
+    project.addEventListener('pointerenter', enter);
+    project.addEventListener('pointerleave', leave);
+    project.addEventListener('focusin', play);
+    project.addEventListener('focusout', pause);
+    return () => {
+      pause();
+      project.removeEventListener('pointerenter', enter);
+      project.removeEventListener('pointerleave', leave);
+      project.removeEventListener('focusin', play);
+      project.removeEventListener('focusout', pause);
+    };
+  }, [open]);
+
+  return (
+    <video
+      ref={ref}
+      src={src}
+      poster={poster}
+      preload="none"
+      muted
+      loop
+      playsInline
+      aria-hidden="true"
+      className={`${PROJECT_MEDIA} h-[min(70vh,48rem)] w-auto max-w-[80vw]`}
+    />
   );
 }
 
 export default function Home() {
   const [currentTime, setCurrentTime] = useState('');
   const [lang, setLang] = useState('en');
+  // 모바일에서 탭해서 이미지를 띄운 프로젝트
+  const [openProject, setOpenProject] = useState(null);
+  const pointerType = useRef('mouse');
+
+  // 탭하면 이미지를 띄우고, 같은 곳이나 바깥을 다시 탭하면 닫음. 마우스는 호버로만 동작하고 링크는 그대로 열림
+  const handleTap = (event) => {
+    if (pointerType.current === 'mouse' || event.target.closest('a')) return;
+    const id = event.target.closest('[data-project]')?.dataset.project ?? null;
+    setOpenProject((current) => (current === id ? null : id));
+  };
 
   // 이전에 고른 언어 불러오기
   useEffect(() => {
@@ -292,7 +394,12 @@ export default function Home() {
   }, []);
 
   return (
-    <div>
+    <div
+      onPointerDown={(event) => {
+        pointerType.current = event.pointerType;
+      }}
+      onClick={handleTap}
+    >
       <main className="ml-[15vw] mr-2 relative">
         {/* PC: 자기소개와 시간을 처음 자리에 함께 고정. 모바일과 낮은 창에서는 이 묶음이 없는 것처럼 동작(contents) */}
         <div className="contents pin:block pin:sticky pin:top-0 pin:w-fit">
@@ -304,7 +411,7 @@ export default function Home() {
                 key={code}
                 lang={code}
                 className={`[grid-area:1/1] ${
-                  code === 'ko' ? 'max-w-[85%]' : ''
+                  code === 'ko' ? 'max-w-[85%] leading-[1.65]' : ''
                 } ${lang === code ? '' : 'invisible'}`}
               >
                 <figure className="inline-block group">
@@ -396,6 +503,8 @@ export default function Home() {
                 key={code}
                 lang={code}
                 className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-9 ${
+                  code === 'ko' ? 'leading-[1.65]' : ''
+                } ${
                   lang === code ? '' : 'invisible max-md:hidden'
                 }`}
               >
@@ -412,14 +521,54 @@ export default function Home() {
                     <table className="border-collapse self-start justify-self-start">
                       <tbody>
                         {section.items.map((item, index) => (
-                          <tr key={index}>
+                          <tr
+                            key={index}
+                            className="group/project"
+                            data-project={item.year && `${section.id}-${index}`}
+                            data-open={openProject === `${section.id}-${index}`}
+                          >
                             {item.year && (
-                              <td className="md:w-[7em] w-[6.25em] whitespace-nowrap align-top">
+                              <td className="relative md:w-[7em] w-[6.25em] whitespace-nowrap align-top">
+                                {/* 고른 프로젝트 표시. 연도 왼쪽 빈 곳에 띄워 글자가 밀리지 않음 */}
+                                <span
+                                  aria-hidden="true"
+                                  className="invisible absolute top-0 right-full font-[system-ui] group-hover/project:visible group-has-[:focus-visible]/project:visible group-data-[open=true]/project:visible md:mr-[0.6em]"
+                                >
+                                  ❯
+                                </span>
                                 {item.year}
                               </td>
                             )}
                             <td className="align-top">
-                              <h3 className="inline-block">{item[code].title}</h3>
+                              {item.video ? (
+                                <ProjectVideo
+                                  src={item.video}
+                                  poster={item.image}
+                                  open={
+                                    lang === code &&
+                                    openProject === `${section.id}-${index}`
+                                  }
+                                />
+                              ) : (
+                                item.image && (
+                                  <ProjectImage
+                                    src={item.image}
+                                    ratio={item.ratio}
+                                  />
+                                )
+                              )}
+                              <h3 className="inline-block">
+                                {item.titleHref ? (
+                                  <WorkLink
+                                    href={item.titleHref}
+                                    whole={section.id === 'works'}
+                                  >
+                                    {item[code].title}
+                                  </WorkLink>
+                                ) : (
+                                  item[code].title
+                                )}
+                              </h3>
                               <p>
                                 {item.href ? (
                                   <WorkLink href={item.href}>

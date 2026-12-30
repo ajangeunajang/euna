@@ -54,7 +54,7 @@ body {
 }
 /* 한글은 글자가 위쪽에 앉아서 점선을 더 붙임 */
 .dotted-hover:lang(ko) {
-  padding-bottom: 0.5px;
+  padding-bottom: 1.5px;
 }
 .group:hover .dotted-hover {
   --dot: var(--foreground);
