@@ -27,6 +27,53 @@ body {
   color: var(--foreground);
   font-family: 'FavoritMonoStd', Arial, Helvetica, sans-serif;
 }
+/* 호버 점선: border는 1.7px 같은 소수 두께를 내림해서, 지름 1.7px 점을 직접 그림.
+   배경색 덮개가 오른쪽으로 줄어들면서 점선이 왼쪽부터 드러남 */
+@property --dot {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+@property --cover {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
+.dotted-hover {
+  padding-bottom: 3px;
+  background:
+    linear-gradient(var(--cover), var(--cover)) right bottom / 100% 3px
+      no-repeat,
+    radial-gradient(circle, var(--dot) 0.7px, transparent 1px) left bottom /
+      3.5px 2px repeat-x;
+  /* 마우스를 떼면 다 지워진 뒤에 색을 끔 */
+  transition:
+    background-size 500ms ease-out,
+    --dot 0s 500ms,
+    --cover 0s 500ms;
+}
+/* 한글은 글자가 위쪽에 앉아서 점선을 더 붙임 */
+.dotted-hover:lang(ko) {
+  padding-bottom: 0.5px;
+}
+.group:hover .dotted-hover {
+  --dot: var(--foreground);
+  --cover: var(--background);
+  background-size:
+    0% 3px,
+    3.5px 2px;
+  transition: background-size 500ms ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dotted-hover,
+  .group:hover .dotted-hover {
+    transition: none;
+  }
+}
+::selection {
+  background: #f5f5f5;
+  color: #b5b5b5;
+}
 .scrollbar-hide {
   -ms-overflow-style: none;
   scrollbar-width: none;
