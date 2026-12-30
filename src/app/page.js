@@ -38,7 +38,7 @@ const intro = {
 const exhibitions = [
   {
     year: '2026',
-    // 작품명(description)에 걸리는 링크
+    // description 안의 작품명(「」, 〈〉)에 걸리는 링크
     href: 'https://www.youtube.com/watch?v=LRYFiHAbCWM',
     en: {
       title:
@@ -68,6 +68,7 @@ const exhibitions = [
   },
   {
     year: '2024',
+    href: 'https://www.youtube.com/watch?v=6zZ3iuBIEH4',
     en: {
       title:
         'Singapore Design Week «Echoes for Tomorrow», LASALLE College of the Arts',
@@ -81,6 +82,7 @@ const exhibitions = [
   },
   {
     year: '2024',
+    href: 'https://www.instagram.com/p/C-Pqu4PvZDc/',
     en: {
       title:
         'RCA×KARTS Collaborative Exhibition «Reverse Alchemy», Ondream Society, Seoul',
@@ -230,6 +232,20 @@ function ArrowLink({ children, ...props }) {
         </svg>
       </span>
     </Link>
+  );
+}
+
+// 설명에서 작품명(「」, 〈〉)에만 링크를 걺. 점선 간격이 글자에 맞도록 작품명의 언어를 표시
+function WorkLink({ href, children }) {
+  const start = children.search(/[「〈]/);
+  const work = children.slice(start);
+  return (
+    <>
+      {children.slice(0, start)}
+      <ArrowLink href={href} lang={/[가-힣]/.test(work) ? 'ko' : 'en'}>
+        {work}
+      </ArrowLink>
+    </>
   );
 }
 
@@ -406,17 +422,9 @@ export default function Home() {
                               <h3 className="inline-block">{item[code].title}</h3>
                               <p>
                                 {item.href ? (
-                                  <ArrowLink
-                                    href={item.href}
-                                    // 점선 간격이 글자에 맞도록 작품명의 언어를 표시
-                                    lang={
-                                      /[가-힣]/.test(item[code].description)
-                                        ? 'ko'
-                                        : 'en'
-                                    }
-                                  >
+                                  <WorkLink href={item.href}>
                                     {item[code].description}
-                                  </ArrowLink>
+                                  </WorkLink>
                                 ) : (
                                   item[code].description
                                 )}
