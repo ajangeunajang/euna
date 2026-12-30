@@ -217,9 +217,17 @@ function ArrowLink({ children, ...props }) {
   return (
     <Link target="_blank" className="group" {...props}>
       <span className="dotted-hover">{children}</span>
-      {'\u00A0'}
-      <span aria-hidden="true" className="font-[system-ui]">
-        {'↗\uFE0E'}
+      {/* 글자 ↗는 기기마다 모양이 달라 SVG로 그림. nowrap은 화살표만 다음 줄로 넘어가는 것을 막음 */}
+      <span aria-hidden="true" className="whitespace-nowrap">
+        {'\u00A0'}
+        <svg
+          viewBox="0 0 8 8"
+          fill="none"
+          stroke="currentColor"
+          className="mr-[0.15em] inline-block size-[0.65em] align-baseline"
+        >
+          <path d="M1 7 7 1M2 1h5v5" />
+        </svg>
       </span>
     </Link>
   );
@@ -321,7 +329,7 @@ export default function Home() {
             목록과 겹치는 폭에서는 블러를 깖.
             모바일 블러는 시간 줄까지 한 장(before)으로 덮고, 폭은 글자가 있는 만큼만 차지함 */}
         <div className="mt-[calc(40vh-2rem)] md:mt-[max(0px,min(40vh-2rem,100vh-30rem))] h-[calc(2lh+2rem)] max-md:sticky max-md:top-[calc(1lh+1rem)] max-md:z-10">
-          <ul className="max-md:relative max-md:w-fit max-md:max-w-[85vw] max-md:before:absolute max-md:before:-left-2 max-md:before:right-0 max-md:before:-top-[calc(1lh+1rem)] max-md:before:bottom-0 max-md:before:-z-10 max-md:before:bg-background/60 max-md:before:backdrop-blur-md pin:fixed left-0 z-10 flex gap-20 py-4 pin:pl-[15vw] pr-2 md:bg-background/60 md:backdrop-blur-md xl:bg-transparent xl:backdrop-blur-none">
+          <ul className="max-md:relative max-md:w-fit max-md:max-w-[85vw] max-md:before:absolute max-md:before:-left-2 max-md:before:right-0 max-md:before:-top-[calc(1lh+1rem)] max-md:before:bottom-0 max-md:before:-z-10 max-md:before:bg-background/60 max-md:before:backdrop-blur-md pin:fixed left-0 z-10 flex gap-[min(5rem,16vw)] md:gap-20 py-4 pin:pl-[15vw] pr-2 md:bg-background/60 md:backdrop-blur-md xl:bg-transparent xl:backdrop-blur-none">
             <Link href="https://www.instagram.com/ajangeunajang/" target="_blank">
               <Magnet>Instagram</Magnet>
             </Link>
@@ -378,8 +386,8 @@ export default function Home() {
                 {sections.map((section) => (
                   <section
                     key={section.id}
-                    // 모바일: 가장 긴 제목(Selected Works) 바로 옆, 화면 왼쪽에서 9.75rem 지점부터 목록 시작
-                    className="grid grid-cols-[calc(9.75rem-15vw)_1fr] md:block"
+                    // 모바일: 가장 긴 제목(Selected Works) 바로 옆, 화면 왼쪽에서 10rem 지점부터 목록 시작
+                    className="grid grid-cols-[calc(10rem-15vw)_1fr] md:block"
                   >
                     {/* 모바일: 본문 여백(15vw)을 상쇄해 화면 왼쪽 끝에서 8px만 띄움 */}
                     <h2 className="ml-[calc(8px-15vw)] md:mb-3 md:-ml-10">
@@ -390,7 +398,7 @@ export default function Home() {
                         {section.items.map((item, index) => (
                           <tr key={index}>
                             {item.year && (
-                              <td className="md:w-[7em] w-[6em] whitespace-nowrap align-top">
+                              <td className="md:w-[7em] w-[6.25em] whitespace-nowrap align-top">
                                 {item.year}
                               </td>
                             )}

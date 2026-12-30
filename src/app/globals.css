@@ -15,8 +15,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-plex-mono), Arial, Helvetica, sans-serif;
-  --font-mono: var(--font-plex-mono), Arial, Helvetica, sans-serif;
+  --font-sans: var(--font-space-mono), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-space-mono), Arial, Helvetica, sans-serif;
 }
 html{
   font-size: 12px;
@@ -24,7 +24,8 @@ html{
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-plex-mono), Arial, Helvetica, sans-serif;
+  font-family: var(--font-space-mono), Arial, Helvetica, sans-serif;
+  letter-spacing: 0.02em;
 }
 /* 호버 점선: border는 1.7px 같은 소수 두께를 내림해서, 지름 1.7px 점을 직접 그림.
    배경색 덮개가 오른쪽으로 줄어들면서 점선이 왼쪽부터 드러남 */
