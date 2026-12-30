@@ -357,88 +357,92 @@ export default function Home() {
             </li>
           </ul>
         </div>
-        <div className="mt-[calc(5vh-1rem)] grid grid-cols-1">
-          {LANGUAGES.map(({ code }) => (
-            <div
-              key={code}
-              lang={code}
-              className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-9 ${
-                lang === code ? '' : 'invisible'
-              }`}
-            >
-              {sections.map((section) => (
-                <section
-                  key={section.id}
-                  className="grid grid-cols-[20vw_1fr] md:block"
-                >
-                  {/* 모바일: 본문 여백(15vw)을 상쇄해 화면 왼쪽 끝에서 8px만 띄움 */}
-                  <h2 className="ml-[calc(8px-15vw)] md:mb-3 md:-ml-10">
-                    {section[code]}
-                  </h2>
-                  <table className="border-collapse self-start justify-self-start">
-                    <tbody>
-                      {section.items.map((item, index) => (
-                        <tr key={index}>
-                          {item.year && (
-                            <td className="md:w-[10em] w-[3.5em] align-top">
-                              {item.year}
+        {/* 모바일: 근처에서 멈추면 메뉴 줄이 상단에 막 붙는 위치로 스냅.
+            목록부터 푸터까지가 화면보다 길어 안쪽에서는 자유롭게 스크롤됨. scroll-mt는 고정된 두 줄 높이 + 위 간격 */}
+        <div className="mt-[calc(5vh-1rem)] max-md:snap-start max-md:scroll-mt-[calc(3lh+2rem+5vh)]">
+          <div className="grid grid-cols-1">
+            {LANGUAGES.map(({ code }) => (
+              <div
+                key={code}
+                lang={code}
+                className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-9 ${
+                  lang === code ? '' : 'invisible'
+                }`}
+              >
+                {sections.map((section) => (
+                  <section
+                    key={section.id}
+                    className="grid grid-cols-[20vw_1fr] md:block"
+                  >
+                    {/* 모바일: 본문 여백(15vw)을 상쇄해 화면 왼쪽 끝에서 8px만 띄움 */}
+                    <h2 className="ml-[calc(8px-15vw)] md:mb-3 md:-ml-10">
+                      {section[code]}
+                    </h2>
+                    <table className="border-collapse self-start justify-self-start">
+                      <tbody>
+                        {section.items.map((item, index) => (
+                          <tr key={index}>
+                            {item.year && (
+                              <td className="md:w-[10em] w-[3.5em] align-top">
+                                {item.year}
+                              </td>
+                            )}
+                            <td className="align-top">
+                              <h3 className="inline-block">{item[code].title}</h3>
+                              <p>
+                                {item.href ? (
+                                  <ArrowLink
+                                    href={item.href}
+                                    // 점선 간격이 글자에 맞도록 작품명의 언어를 표시
+                                    lang={
+                                      /[가-힣]/.test(item[code].description)
+                                        ? 'ko'
+                                        : 'en'
+                                    }
+                                  >
+                                    {item[code].description}
+                                  </ArrowLink>
+                                ) : (
+                                  item[code].description
+                                )}
+                              </p>
                             </td>
-                          )}
-                          <td className="align-top">
-                            <h3 className="inline-block">{item[code].title}</h3>
-                            <p>
-                              {item.href ? (
-                                <ArrowLink
-                                  href={item.href}
-                                  // 점선 간격이 글자에 맞도록 작품명의 언어를 표시
-                                  lang={
-                                    /[가-힣]/.test(item[code].description)
-                                      ? 'ko'
-                                      : 'en'
-                                  }
-                                >
-                                  {item[code].description}
-                                </ArrowLink>
-                              ) : (
-                                item[code].description
-                              )}
-                            </p>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </section>
-              ))}
-            </div>
-          ))}
-        </div>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </section>
+                ))}
+              </div>
+            ))}
+          </div>
 
-        <footer
-          lang="en"
-          className="mt-[10vh] -mr-2 pb-4 md:pb-8"
-        >
-          <p>
-            <span className="font-[system-ui]">©</span>{' '}
-            <span suppressHydrationWarning>
-              {currentTime.slice(0, 4) || new Date().getFullYear()}
-            </span>
-            . ajangeunajang. All rights reserved.
-          </p>
-          <p>
-            Inquiries <span className="font-[system-ui]">☞</span>{' '}
-            ajangeunajang@gmail.com
-          </p>
-          <p>
-            Design and Developed by{' '}
-            <a
-              href="https://www.ajangeunajang.com/"
-              className="border-b border-dotted pb-px"
-            >
-              Euna Jang
-            </a>
-          </p>
-        </footer>
+          <footer
+            lang="en"
+            className="mt-[10vh] -mr-2 pb-4 md:pb-8"
+          >
+            <p>
+              <span className="font-[system-ui]">©</span>{' '}
+              <span suppressHydrationWarning>
+                {currentTime.slice(0, 4) || new Date().getFullYear()}
+              </span>
+              . ajangeunajang. All rights reserved.
+            </p>
+            <p>
+              Inquiries <span className="font-[system-ui]">☞</span>{' '}
+              ajangeunajang@gmail.com
+            </p>
+            <p>
+              Design and Developed by{' '}
+              <a
+                href="https://www.ajangeunajang.com/"
+                className="border-b border-dotted pb-px"
+              >
+                Euna Jang
+              </a>
+            </p>
+          </footer>
+        </div>
       </main>
     </div>
   );

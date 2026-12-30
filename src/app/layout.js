@@ -23,7 +23,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="break-keep scrollbar-hide">
+    <html lang="en" className="break-keep scrollbar-hide max-md:snap-y max-md:snap-proximity">
       <body className={`antialiased`}>{children}</body>
     </html>
   );
