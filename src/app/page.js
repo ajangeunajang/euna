@@ -248,6 +248,13 @@ const sections = [
   { id: 'education', en: 'Education', ko: 'Education', items: education },
 ];
 
+// 284, ○», of AI」처럼 짧은 끝말이 혼자 다음 줄로 넘어가지 않게 앞말과 묶음.
+// □ 뒤에서도 줄이 바뀔 수 있어 다음 글자에 붙임(\u2060)
+const keepLastWord = (text) =>
+  text
+    ?.replace(/( [a-z]{1,4})? \S{1,5}$/, (end) => end.replaceAll(' ', '\u00A0'))
+    .replace(/□(?=[가-힣])/g, '□\u2060');
+
 // 새 탭으로 열리는 링크. 호버하면 점선이 그려지고 뒤에 ↗가 붙음
 // arrowOnly면 모바일에서 ↗만 눌림. 글자를 탭하면 뒤의 프로젝트가 눌려 이미지가 뜸
 function ArrowLink({ children, arrowOnly = false, ...props }) {
@@ -535,16 +542,20 @@ export default function Home() {
               <div
                 key={code}
                 lang={code}
-                className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-9 ${
+                className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-16 md:gap-9 ${
                   code === 'ko' ? 'leading-[1.65]' : ''
                 } ${
                   lang === code ? '' : 'invisible max-md:hidden'
                 }`}
               >
                 {sections.map((section) => (
-                  <section key={section.id}>
-                    {/* 모바일: 본문 여백(15vw)을 상쇄해 화면 왼쪽 끝에서 8px만 띄움 */}
-                    <h2 className="mb-3 ml-[calc(8px-15vw)] md:-ml-10">
+                  // 모바일: 본문 여백(15vw)을 상쇄해 왼쪽은 화면 끝에서 8px만, 오른쪽은 15vw를 띄움
+                  <section
+                    key={section.id}
+                    className="ml-[calc(8px-15vw)] mr-[calc(15vw-0.5rem)] md:mx-0"
+                  >
+                    {/* 모바일: 소제목만 메뉴의 Instagram과 같은 세로선에 맞춤 */}
+                    <h2 className="mb-3 ml-[calc(15vw-8px)] md:-ml-10">
                       {section[code]}
                     </h2>
                     <table className="border-collapse">
@@ -552,7 +563,12 @@ export default function Home() {
                         {section.items.map((item, index) => (
                           <tr
                             key={index}
-                            className="group/project"
+                            // 모바일: 여러 줄로 나뉘는 프로젝트끼리 구분되게 살짝 띄움
+                            className={`group/project ${
+                              item.year
+                                ? 'max-md:[&:not(:last-child)>td]:pb-3'
+                                : ''
+                            }`}
                             data-project={item.year && `${section.id}-${index}`}
                             data-open={openProject === `${section.id}-${index}`}
                           >
@@ -561,7 +577,7 @@ export default function Home() {
                                 {/* 고른 프로젝트 표시. 연도 왼쪽 빈 곳에 띄워 글자가 밀리지 않음 */}
                                 <span
                                   aria-hidden="true"
-                                  className="invisible absolute top-0 right-full font-[system-ui] group-hover/project:visible group-has-[:focus-visible]/project:visible group-data-[open=true]/project:visible mr-[0.6em]"
+                                  className="invisible absolute top-0 right-full font-[system-ui] group-hover/project:visible group-has-[:focus-visible]/project:visible group-data-[open=true]/project:visible md:mr-[0.6em]"
                                 >
                                   ❯
                                 </span>
@@ -593,19 +609,19 @@ export default function Home() {
                                     href={item.titleHref}
                                     whole={section.id === 'works'}
                                   >
-                                    {item[code].title}
+                                    {keepLastWord(item[code].title)}
                                   </WorkLink>
                                 ) : (
-                                  item[code].title
+                                  keepLastWord(item[code].title)
                                 )}
                               </h3>
                               <p>
                                 {item.href ? (
                                   <WorkLink href={item.href}>
-                                    {item[code].description}
+                                    {keepLastWord(item[code].description)}
                                   </WorkLink>
                                 ) : (
-                                  item[code].description
+                                  keepLastWord(item[code].description)
                                 )}
                               </p>
                             </td>
