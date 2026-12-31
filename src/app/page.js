@@ -542,7 +542,7 @@ export default function Home() {
               <div
                 key={code}
                 lang={code}
-                className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-16 md:gap-9 ${
+                className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-24 md:gap-9 ${
                   code === 'ko' ? 'leading-[1.65]' : ''
                 } ${
                   lang === code ? '' : 'invisible max-md:hidden'
@@ -558,22 +558,23 @@ export default function Home() {
                     <h2 className="mb-3 ml-[calc(15vw-8px)] md:-ml-10">
                       {section[code]}
                     </h2>
-                    <table className="border-collapse">
-                      <tbody>
+                    {/* 모바일: 본문도 Instagram과 같은 세로선에서 시작. 좁으면(narrow) 표를 풀어 연도 아랫줄로 내림 */}
+                    <table className="border-collapse narrow:block">
+                      <tbody className="narrow:block">
                         {section.items.map((item, index) => (
                           <tr
                             key={index}
                             // 모바일: 여러 줄로 나뉘는 프로젝트끼리 구분되게 살짝 띄움
-                            className={`group/project ${
+                            className={`group/project narrow:block ${
                               item.year
-                                ? 'max-md:[&:not(:last-child)>td]:pb-3'
+                                ? 'max-md:[&:not(:last-child)>td:last-child]:pb-3'
                                 : ''
                             }`}
                             data-project={item.year && `${section.id}-${index}`}
                             data-open={openProject === `${section.id}-${index}`}
                           >
                             {item.year && (
-                              <td className="relative md:w-[7em] w-[6.25em] whitespace-nowrap align-top">
+                              <td className="relative md:w-[7em] w-[calc(15vw-8px)] narrow:block narrow:w-auto whitespace-nowrap align-top">
                                 {/* 고른 프로젝트 표시. 연도 왼쪽 빈 곳에 띄워 글자가 밀리지 않음 */}
                                 <span
                                   aria-hidden="true"
@@ -584,7 +585,13 @@ export default function Home() {
                                 {item.year}
                               </td>
                             )}
-                            <td className="align-top">
+                            <td
+                              className={`align-top narrow:block ${
+                                item.year
+                                  ? 'narrow:pl-[calc(15vw-8px)]'
+                                  : 'max-md:pl-[calc(15vw-8px)]'
+                              }`}
+                            >
                               {item.video ? (
                                 <ProjectVideo
                                   src={item.video}

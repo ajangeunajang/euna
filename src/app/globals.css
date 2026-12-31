@@ -7,6 +7,13 @@
   }
 }
 
+/* 연도 칸이 Instagram 앞 여백(15vw)에 들어가지 않는 폭 */
+@custom-variant narrow {
+  @media (max-width: 511.98px) {
+    @slot;
+  }
+}
+
 /* 휴대폰 크기이거나 손가락으로 누르는 기기 */
 @custom-variant touch {
   @media (max-width: 767.98px), (pointer: coarse) {
