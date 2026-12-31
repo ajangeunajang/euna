@@ -542,16 +542,12 @@ export default function Home() {
                 }`}
               >
                 {sections.map((section) => (
-                  <section
-                    key={section.id}
-                    // 모바일: 가장 긴 제목(Selected Works) 바로 옆, 화면 왼쪽에서 10rem 지점부터 목록 시작
-                    className="grid grid-cols-[calc(10rem-15vw)_1fr] md:block"
-                  >
+                  <section key={section.id}>
                     {/* 모바일: 본문 여백(15vw)을 상쇄해 화면 왼쪽 끝에서 8px만 띄움 */}
-                    <h2 className="ml-[calc(8px-15vw)] md:mb-3 md:-ml-10">
+                    <h2 className="mb-3 ml-[calc(8px-15vw)] md:-ml-10">
                       {section[code]}
                     </h2>
-                    <table className="border-collapse self-start justify-self-start">
+                    <table className="border-collapse">
                       <tbody>
                         {section.items.map((item, index) => (
                           <tr
@@ -565,7 +561,7 @@ export default function Home() {
                                 {/* 고른 프로젝트 표시. 연도 왼쪽 빈 곳에 띄워 글자가 밀리지 않음 */}
                                 <span
                                   aria-hidden="true"
-                                  className="invisible absolute top-0 right-full font-[system-ui] group-hover/project:visible group-has-[:focus-visible]/project:visible group-data-[open=true]/project:visible md:mr-[0.6em]"
+                                  className="invisible absolute top-0 right-full font-[system-ui] group-hover/project:visible group-has-[:focus-visible]/project:visible group-data-[open=true]/project:visible mr-[0.6em]"
                                 >
                                   ❯
                                 </span>
