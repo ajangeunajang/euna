@@ -542,7 +542,7 @@ export default function Home() {
               <div
                 key={code}
                 lang={code}
-                className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-24 md:gap-9 ${
+                className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-32 md:gap-9 ${
                   code === 'ko' ? 'leading-[1.4] md:leading-[1.65]' : ''
                 } ${
                   lang === code ? '' : 'invisible max-md:hidden'
@@ -643,7 +643,7 @@ export default function Home() {
 
           <footer
             lang="en"
-            className="mt-[10vh] -mr-2 pb-4 md:pb-8"
+            className="mt-32 md:mt-[10vh] -mr-2 pb-4 md:pb-8"
           >
             <p>
               <span className="font-[system-ui]">©</span>{' '}
