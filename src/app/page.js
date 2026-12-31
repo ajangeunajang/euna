@@ -233,7 +233,7 @@ const works = [
 const education = [
   {
     en: { title: 'B.F.A. in Design, Korea National University of Arts' },
-    ko: { title: '한국예술종합학교 미술원 디자인과 졸업' },
+    ko: { title: '한국예술종합학교 미술원 디자인과' },
   },
   {
     en: { title: 'M.S. in Culture Technology (Current), KAIST' },
@@ -451,7 +451,7 @@ export default function Home() {
                 key={code}
                 lang={code}
                 className={`[grid-area:1/1] ${
-                  code === 'ko' ? 'max-w-[85%] leading-[1.65]' : ''
+                  code === 'ko' ? 'max-w-[85%] leading-[1.4] md:leading-[1.65]' : ''
                 } ${lang === code ? '' : 'invisible'}`}
               >
                 <figure className="inline-block group">
@@ -543,7 +543,7 @@ export default function Home() {
                 key={code}
                 lang={code}
                 className={`[grid-area:1/1] md:ml-[30vw] self-start grid grid-cols-1 gap-24 md:gap-9 ${
-                  code === 'ko' ? 'leading-[1.65]' : ''
+                  code === 'ko' ? 'leading-[1.4] md:leading-[1.65]' : ''
                 } ${
                   lang === code ? '' : 'invisible max-md:hidden'
                 }`}
@@ -558,7 +558,8 @@ export default function Home() {
                     <h2 className="mb-3 ml-[calc(15vw-8px)] md:-ml-10">
                       {section[code]}
                     </h2>
-                    {/* 모바일: 본문도 Instagram과 같은 세로선에서 시작. 좁으면(narrow) 표를 풀어 연도 아랫줄로 내림 */}
+                    {/* 모바일: 본문도 Instagram과 같은 세로선에서 시작. 좁으면(narrow) 표를 풀어 연도 아랫줄로 내림.
+                        연도가 없는 Education은 연도 자리에서 시작 */}
                     <table className="border-collapse narrow:block">
                       <tbody className="narrow:block">
                         {section.items.map((item, index) => (
@@ -587,9 +588,7 @@ export default function Home() {
                             )}
                             <td
                               className={`align-top narrow:block ${
-                                item.year
-                                  ? 'narrow:pl-[calc(15vw-8px)]'
-                                  : 'max-md:pl-[calc(15vw-8px)]'
+                                item.year ? 'narrow:pl-[calc(15vw-8px)]' : ''
                               }`}
                             >
                               {item.video ? (
